@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Quran Kemenag for Windows (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Quran Kemenag for Windows (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

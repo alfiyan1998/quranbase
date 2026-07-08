@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Quran_Kemenag_for_Windows.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Quran_Kemenag_for_Windows"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Quran Kemenag for Windows">
+
+    <Grid>
+        <!-- Custom title bar row -->
+        <Grid x:Name="AppTitleBar" Height="40" Background="LightBlue">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
+                <TextBlock Text="Quran Kemenag for Windows" FontWeight="SemiBold" FontFamily="LPMQ Isep Misbah" Foreground="Black" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Content below title bar -->
+        <Grid Margin="0,40,0,0">
+            <NavigationView x:Name="NavView" OpenPaneLength="225" PaneDisplayMode="Left" FlowDirection="RightToLeft"  IsSettingsVisible="True" Background="White" Foreground="Black" ItemInvoked="NavView_ItemInvoked">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem Icon="Library" Content="Baca Qur'an" Tag="ReadPage" />
+                    <NavigationViewItem Icon="SolidStar" Content="Bookmark" Tag="BookmarkPage" />
+                </NavigationView.MenuItems>
+
+                <ScrollViewer Padding="15" Background="White">
+                    <StackPanel Spacing="20">
+                        <TextBlock x:Name="SurahTitle" Text="Surah Al-Fatihah" Style="{StaticResource TitleTextBlockStyle}" Foreground="Black" />
+                        <TextBlock x:Name="JumlahAyat" Text="7" Foreground="Black" />
+                        <ListView x:Name="AyatListView" ItemsSource="{x:Bind ListAyat}" Background="White" Foreground="Black">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,10,0,10" Spacing="10" Background="White">
+                                        <TextBlock Text="{Binding Teks_NoAyat}" FontSize="32" FontFamily="LPMQ Isep Misbah" TextAlignment="Left" FlowDirection="RightToLeft" TextWrapping="Wrap" Foreground="Black"/>
+                                        <TextBlock Text="{Binding Terjemahan}" TextWrapping="Wrap" Foreground="Black" />
+                                        <MenuFlyoutSeparator />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </ScrollViewer>
+            </NavigationView>
+        </Grid>
+    </Grid>
+</Window>
