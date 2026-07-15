@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Page
+    x:Class="Quran_Kemenag_for_Windows.Views.QuranReadingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Quran_Kemenag_for_Windows.Models">
+
+    <Grid
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid.RowDefinitions>
+
+            <!-- TOOLBAR -->
+            <RowDefinition Height="Auto"/>
+
+            <!-- READER + SETTINGS SIDEBAR -->
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+
+
+        <!-- =====================================================
+             TOOLBAR
+        ====================================================== -->
+
+        <Border
+            Grid.Row="0"
+            Padding="20,14"
+            BorderThickness="0,0,0,1"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <!-- SURAH -->
+                    <ColumnDefinition Width="180"/>
+
+                    <!-- DARI AYAT -->
+                    <ColumnDefinition Width="100"/>
+
+                    <!-- KE AYAT -->
+                    <ColumnDefinition Width="100"/>
+
+                    <!-- SPACER -->
+                    <ColumnDefinition Width="*"/>
+
+                    <!-- TAMPILAN -->
+                    <ColumnDefinition Width="180"/>
+
+                    <!-- SETTING -->
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+
+                <!-- =================================================
+                     SURAH
+                ================================================== -->
+
+                <StackPanel
+                    Grid.Column="0"
+                    Margin="0,0,16,0"
+                    Spacing="6">
+
+                    <TextBlock
+                        Text="Surah"
+                        FontSize="13"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        x:Name="CmbSurah"
+                        HorizontalAlignment="Stretch"/>
+
+                </StackPanel>
+
+
+                <!-- =================================================
+                     DARI AYAT
+                ================================================== -->
+
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="0,0,16,0"
+                    Spacing="6">
+
+                    <TextBlock
+                        Text="Dari Ayat"
+                        FontSize="13"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        x:Name="CmbAyatFrom"
+                        HorizontalAlignment="Stretch"/>
+
+                </StackPanel>
+
+
+                <!-- =================================================
+                     KE AYAT
+                ================================================== -->
+
+                <StackPanel
+                    Grid.Column="2"
+                    Margin="0,0,16,0"
+                    Spacing="6">
+
+                    <TextBlock
+                        Text="Ke Ayat"
+                        FontSize="13"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        x:Name="CmbAyatTo"
+                        HorizontalAlignment="Stretch"/>
+
+                </StackPanel>
+
+
+                <!-- =================================================
+                     TAMPILAN
+                ================================================== -->
+
+                <StackPanel
+                    Grid.Column="4"
+                    Margin="0,0,12,0"
+                    Spacing="6">
+
+                    <TextBlock
+                        Text="Tampilan"
+                        FontSize="13"
+                        FontWeight="SemiBold"/>
+
+                    <ComboBox
+                        x:Name="CmbDisplayMode"
+                        HorizontalAlignment="Stretch"
+                        SelectedIndex="0"
+                        SelectionChanged="CmbDisplayMode_SelectionChanged">
+
+                        <ComboBoxItem Content="Per Ayat"/>
+
+                        <ComboBoxItem Content="Halaman"/>
+
+                    </ComboBox>
+
+                </StackPanel>
+
+
+                <!-- =================================================
+                     SETTING BUTTON
+                ================================================== -->
+
+                <Button
+                    x:Name="BtnSettings"
+                    Grid.Column="5"
+                    Width="42"
+                    Height="42"
+                    Padding="0"
+                    VerticalAlignment="Bottom"
+                    Click="BtnSettings_Click">
+
+                    <FontIcon
+                        Glyph="&#xE713;"
+                        FontSize="18"/>
+
+                    <ToolTipService.ToolTip>
+                        <ToolTip Content="Pengaturan Tampilan"/>
+                    </ToolTipService.ToolTip>
+
+                </Button>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+        <Grid
+            Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+
+                <!-- READER -->
+                <ColumnDefinition
+                    Width="*"/>
+
+                <!-- SETTINGS SIDEBAR -->
+                <ColumnDefinition
+                    x:Name="SettingsColumn"
+                    Width="0"/>
+
+            </Grid.ColumnDefinitions>
+
+
+            <!-- =================================================
+                 QURAN READER
+            ================================================== -->
+
+            <Grid
+                Grid.Column="0"
+                MinWidth="400">
+
+                <ListView
+                    x:Name="AyatList"
+                    SelectionMode="None"
+                    IsItemClickEnabled="False">
+
+                    <ListView.ItemContainerStyle>
+
+                        <Style TargetType="ListViewItem">
+
+                            <Setter
+                                Property="HorizontalContentAlignment"
+                                Value="Stretch"/>
+
+                            <Setter
+                                Property="Padding"
+                                Value="0"/>
+
+                            <Setter
+                                Property="Margin"
+                                Value="0"/>
+
+                        </Style>
+
+                    </ListView.ItemContainerStyle>
+
+
+                    <ListView.ItemTemplate>
+
+                        <DataTemplate
+                            x:DataType="models:Ayat">
+
+                            <Grid
+                                Padding="28,28">
+
+                                <Grid.RowDefinitions>
+
+                                    <!-- NOMOR -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- ARAB -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- TRANSLITERASI -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- TERJEMAH -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- CATATAN KAKI -->
+                                    <RowDefinition Height="Auto"/>
+
+                                    <!-- ACTION -->
+                                    <RowDefinition Height="Auto"/>
+
+                                </Grid.RowDefinitions>
+
+
+                                <!-- =============================
+                                     NOMOR AYAT
+                                ============================== -->
+
+                                <Border
+                                    Grid.Row="0"
+                                    Width="44"
+                                    Height="44"
+                                    CornerRadius="22"
+                                    BorderThickness="1.5"
+                                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                    HorizontalAlignment="Left">
+
+                                    <TextBlock
+                                        Text="{x:Bind NomorAyat}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontWeight="SemiBold"/>
+
+                                </Border>
+
+
+                                <!-- =============================
+                                     TEKS ARAB
+                                ============================== -->
+
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Margin="0,18,0,24"
+                                    Text="{x:Bind TeksArab}"
+                                    FontSize="{x:Bind UkuranFontArab}"
+                                    TextAlignment="Right"
+                                    HorizontalAlignment="Stretch"
+                                    TextWrapping="Wrap"/>
+
+
+                                <!-- =============================
+                                     TRANSLITERASI
+                                ============================== -->
+
+                                <TextBlock
+                                    Grid.Row="2"
+                                    Margin="0,0,0,14"
+                                    Text="{x:Bind Transliterasi}"
+                                    FontSize="16"
+                                    Opacity="0.75"
+                                    TextWrapping="Wrap"/>
+
+
+                                <!-- =============================
+                                     TERJEMAHAN
+                                ============================== -->
+
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Margin="0,0,0,14"
+                                    Text="{x:Bind Terjemahan}"
+                                    FontSize="16"
+                                    TextWrapping="Wrap"/>
+
+
+                                <!-- =============================
+                                     CATATAN KAKI
+                                ============================== -->
+
+                                <StackPanel
+                                    Grid.Row="4"
+                                    Margin="0,4,0,16"
+                                    Spacing="6">
+
+                                    <TextBlock
+                                        Text="Catatan Kaki"
+                                        FontWeight="SemiBold"/>
+
+                                    <TextBlock
+                                        Text="{x:Bind CatatanKaki}"
+                                        FontSize="12"
+                                        TextWrapping="Wrap"
+                                        Opacity="0.75"/>
+
+                                </StackPanel>
+
+
+                                <!-- =============================
+                                     ACTION BUTTON
+                                ============================== -->
+
+                                <StackPanel
+                                    Grid.Row="5"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+
+                                    <!-- PLAY -->
+
+                                    <Button
+                                        Width="36"
+                                        Height="36"
+                                        Padding="0">
+
+                                        <FontIcon
+                                            Glyph="&#xE768;"
+                                            FontSize="16"/>
+
+                                    </Button>
+
+
+                                    <!-- COPY -->
+
+                                    <Button
+                                        Width="36"
+                                        Height="36"
+                                        Padding="0">
+
+                                        <FontIcon
+                                            Glyph="&#xE8C8;"
+                                            FontSize="16"/>
+
+                                    </Button>
+
+
+                                    <!-- BOOKMARK -->
+
+                                    <Button
+                                        Width="36"
+                                        Height="36"
+                                        Padding="0">
+
+                                        <FontIcon
+                                            Glyph="&#xE734;"
+                                            FontSize="16"/>
+
+                                    </Button>
+
+                                </StackPanel>
+
+                            </Grid>
+
+                        </DataTemplate>
+
+                    </ListView.ItemTemplate>
+
+                </ListView>
+
+            </Grid>
+
+
+            <!-- =================================================
+                 SETTINGS SIDEBAR
+            ================================================== -->
+
+            <Border
+                x:Name="SettingsSidebar"
+                Grid.Column="1"
+                Width="340"
+                BorderThickness="1,0,0,0"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                Background="{ThemeResource LayerFillColorDefaultBrush}"
+                Visibility="Collapsed">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+
+                        <!-- HEADER -->
+                        <RowDefinition Height="Auto"/>
+
+                        <!-- CONTENT -->
+                        <RowDefinition Height="*"/>
+
+                    </Grid.RowDefinitions>
+
+
+                    <!-- =============================================
+                         SIDEBAR HEADER
+                    ============================================== -->
+
+                    <Border
+                        Grid.Row="0"
+                        Padding="20,16"
+                        BorderThickness="0,0,0,1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <TextBlock
+                                Grid.Column="0"
+                                Text="Pengaturan Tampilan"
+                                FontSize="18"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center"/>
+
+
+                            <!-- CLOSE BUTTON -->
+
+                            <Button
+                                Grid.Column="1"
+                                Width="36"
+                                Height="36"
+                                Padding="0"
+                                Click="CloseSettings_Click">
+
+                                <FontIcon
+                                    Glyph="&#xE711;"
+                                    FontSize="14"/>
+
+                            </Button>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <!-- =============================================
+                         SETTINGS CONTENT
+                    ============================================== -->
+
+                    <ScrollViewer
+                        Grid.Row="1">
+
+                        <StackPanel
+                            Padding="20"
+                            Spacing="20">
+
+
+                            <!-- =====================================
+                                 TAMPILAN BACAAN
+                            ====================================== -->
+
+                            <StackPanel
+                                Spacing="14">
+
+                                <TextBlock
+                                    Text="Tampilan Bacaan"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"/>
+
+
+                                <!-- MODE TAMPILAN -->
+
+                                <StackPanel
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="Mode Tampilan"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"/>
+
+                                    <ComboBox
+                                        x:Name="CmbDisplayModeSettings"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedIndex="0"
+                                        SelectionChanged="CmbDisplayModeSettings_SelectionChanged">
+
+                                        <ComboBoxItem
+                                            Content="Per Ayat"/>
+
+                                        <ComboBoxItem
+                                            Content="Halaman"/>
+
+                                    </ComboBox>
+
+                                </StackPanel>
+
+
+                                <!-- TAMPILKAN -->
+
+                                <StackPanel
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="Tampilkan"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"/>
+
+                                    <CheckBox
+                                        x:Name="ChkTranslation"
+                                        Content="Terjemah"
+                                        IsChecked="True"/>
+
+                                    <CheckBox
+                                        x:Name="ChkTransliteration"
+                                        Content="Transliterasi"
+                                        IsChecked="True"/>
+
+                                </StackPanel>
+
+                            </StackPanel>
+
+
+                            <Rectangle
+                                Height="1"
+                                Fill="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+
+                            <!-- =====================================
+                                 FONT DAN BAHASA
+                            ====================================== -->
+
+                            <StackPanel
+                                Spacing="14">
+
+                                <TextBlock
+                                    Text="Font dan Bahasa"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"/>
+
+
+                                <!-- BAHASA TERJEMAH -->
+
+                                <StackPanel
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="Bahasa Terjemah"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"/>
+
+                                    <ComboBox
+                                        x:Name="CmbTranslationLanguage"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedIndex="0">
+
+                                        <ComboBoxItem
+                                            Content="Indonesia"/>
+
+                                        <ComboBoxItem
+                                            Content="English"/>
+
+                                    </ComboBox>
+
+                                </StackPanel>
+
+
+                                <!-- FONT ARAB -->
+
+                                <StackPanel
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="Font Arab"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"/>
+
+                                    <ComboBox
+                                        x:Name="CmbArabicFont"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedIndex="0">
+
+                                        <ComboBoxItem
+                                            Content="KFGQPC Uthman Taha Naskh"/>
+
+                                        <ComboBoxItem
+                                            Content="Traditional Arabic"/>
+
+                                    </ComboBox>
+
+                                </StackPanel>
+
+
+                                <!-- UKURAN FONT -->
+
+                                <StackPanel
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="Ukuran Font Arab"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"/>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+
+                                            <ColumnDefinition Width="44"/>
+
+                                            <ColumnDefinition Width="*"/>
+
+                                            <ColumnDefinition Width="44"/>
+
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <!-- MINUS -->
+
+                                        <Button
+                                            Grid.Column="0"
+                                            Width="40"
+                                            Height="40"
+                                            Content="−"
+                                            Click="DecreaseFont_Click"/>
+
+
+                                        <!-- VALUE -->
+
+                                        <TextBox
+                                            x:Name="TxtArabicFontSize"
+                                            Grid.Column="1"
+                                            Height="40"
+                                            Margin="8,0"
+                                            Text="34"
+                                            IsReadOnly="True"
+                                            TextAlignment="Center"/>
+
+
+                                        <!-- PLUS -->
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Width="40"
+                                            Height="40"
+                                            Content="+"
+                                            Click="IncreaseFont_Click"/>
+
+                                    </Grid>
+
+                                </StackPanel>
+
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</Page>

@@ -18,8 +18,11 @@
     <None Remove="Controls\ReadingSettingsPanel.xaml" />
     <None Remove="Views\AboutPage.xaml" />
     <None Remove="Views\DashboardPage.xaml" />
+    <None Remove="Views\JuzPage.xaml" />
     <None Remove="Views\JuzReadingPage.xaml" />
+    <None Remove="Views\QuranReadingPage.xaml" />
     <None Remove="Views\SettingsPage.xaml" />
+    <None Remove="Views\SurahPage.xaml" />
     <None Remove="Views\SurahReadingPage.xaml" />
   </ItemGroup>
 
@@ -47,16 +50,24 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.79" />
-    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.9" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2270" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.2.0" />
-    <PackageReference Include="SQLite" Version="3.13.0" />
-    <PackageReference Include="SQLite.EF6.Migrations-Extensible" Version="1.0.106.1" />
-    <PackageReference Include="SQLite3.EF6.Migrations" Version="1.0.105" />
-    <PackageReference Include="SQLitePCLRaw.bundle_winsqlite3" Version="2.1.11" />
-    <PackageReference Include="SQLitePCLRaw.core" Version="3.0.3" />
-    <PackageReference Include="System.Data.SQLite.EF6" Version="2.0.3" />
-    <PackageReference Include="System.Data.SQLite.EF6.Migrations" Version="1.0.113" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\QuranReadingPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\JuzPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\SurahPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Controls\ReadingSettingsPanel.xaml">

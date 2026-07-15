@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Page
+    x:Class="Quran_Kemenag_for_Windows.Views.JuzPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Quran_Kemenag_for_Windows.Models">
+
+    <Grid
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+
+        <Grid
+            Grid.Row="0"
+            Margin="28,22,28,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+
+            <!-- TAMPILAN -->
+
+            <StackPanel
+                Grid.Column="0"
+                Orientation="Horizontal"
+                Spacing="16"
+                VerticalAlignment="Center">
+
+                <TextBlock
+                     Text="Daftar Juz"
+                     FontSize="24"
+                     FontWeight="SemiBold"/>
+
+                <TextBlock
+                     Text="Pilih Juz untuk mulai membaca Al-Qur'an"
+                     Margin="0,6,0,0"
+                     FontSize="14"
+                     Opacity="0.6"/>
+
+            </StackPanel>
+
+
+            <!-- URUTKAN -->
+
+            <StackPanel
+                Grid.Column="2"
+                Orientation="Horizontal"
+                Spacing="16"
+                VerticalAlignment="Center">
+
+                <TextBlock
+                    Text="Urutkan"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center"/>
+
+                <ComboBox
+                    x:Name="CmbSort"
+                    Width="130"
+                    SelectedIndex="0"
+                    SelectionChanged="CmbSort_SelectionChanged">
+
+                    <ComboBoxItem
+                        Content="Ascending"/>
+
+                    <ComboBoxItem
+                        Content="Descending"/>
+
+                </ComboBox>
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- =====================================================
+             DAFTAR JUZ
+        ====================================================== -->
+
+        <ListView
+            x:Name="JuzList"
+            Grid.Row="1"
+            Margin="20,0,20,20"
+            SelectionMode="Single"
+            IsItemClickEnabled="True"
+            ItemClick="JuzList_ItemClick">
+
+
+            <!-- SUSUNAN KARTU -->
+
+            <ListView.ItemsPanel>
+
+                <ItemsPanelTemplate>
+
+                    <ItemsWrapGrid
+                        Orientation="Horizontal"
+                        MaximumRowsOrColumns="3"/>
+
+                </ItemsPanelTemplate>
+
+            </ListView.ItemsPanel>
+
+
+            <!-- STYLE ITEM -->
+
+            <ListView.ItemContainerStyle>
+
+                <Style TargetType="ListViewItem">
+
+                    <Setter
+                        Property="HorizontalContentAlignment"
+                        Value="Stretch"/>
+
+                    <Setter
+                        Property="VerticalContentAlignment"
+                        Value="Stretch"/>
+
+                    <Setter
+                        Property="Padding"
+                        Value="0"/>
+
+                    <Setter
+                        Property="Margin"
+                        Value="8"/>
+
+                </Style>
+
+            </ListView.ItemContainerStyle>
+
+
+            <!-- =================================================
+                 TEMPLATE KARTU JUZ
+            ================================================== -->
+
+            <ListView.ItemTemplate>
+
+                <DataTemplate
+                    x:DataType="models:Juz">
+
+                    <Border
+                        Width="350"
+                        Height="82"
+                        Padding="16"
+                        CornerRadius="8"
+                        BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+
+                                <!-- NOMOR -->
+                                <ColumnDefinition Width="52"/>
+
+                                <!-- NAMA JUZ -->
+                                <ColumnDefinition Width="*"/>
+
+                                <!-- ICON -->
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+
+                            <!-- =====================================
+                                 NOMOR JUZ
+                            ====================================== -->
+
+                            <Border
+                                Grid.Column="0"
+                                Width="38"
+                                Height="38"
+                                CornerRadius="19"
+                                BorderThickness="1.5"
+                                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+
+                                <TextBlock
+                                    Text="{x:Bind Number}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"/>
+
+                            </Border>
+
+
+                            <!-- =====================================
+                                 INFORMASI JUZ
+                            ====================================== -->
+
+                            <StackPanel
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+
+                                <TextBlock
+                                    Text="{x:Bind Title}"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"/>
+
+                                <TextBlock
+                                    Text="Baca Al-Qur'an berdasarkan Juz"
+                                    FontSize="12"
+                                    Opacity="0.6"/>
+
+                            </StackPanel>
+
+
+                            <!-- =====================================
+                                 ICON
+                            ====================================== -->
+
+                            <FontIcon
+                                Grid.Column="2"
+                                Glyph="&#xE8A5;"
+                                FontSize="18"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center"
+                                Opacity="0.6"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+    </Grid>
+
+</Page>

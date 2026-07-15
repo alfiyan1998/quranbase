@@ -3,9 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Quran_Kemenag_for_Windows;
 using Quran_Kemenag_for_Windows.Views;
-using System;
 using Windows.UI;
 using WinRT.Interop;
 
@@ -32,7 +30,7 @@ namespace Quran_Kemenag_for_Windows
                 _appWindow.TitleBar.ButtonPressedBackgroundColor = Color.FromArgb(255, 210, 210, 210);
                 _appWindow.TitleBar.ButtonPressedForegroundColor = Colors.Black;
                 _appWindow.TitleBar.ButtonInactiveBackgroundColor = Color.FromArgb(255, 255, 255, 255);
-                
+
             }
 
             // Halaman default saat aplikasi dibuka
@@ -61,10 +59,10 @@ namespace Quran_Kemenag_for_Windows
                     ContentFrame.Navigate(typeof(DashboardPage));
                     break;
                 case "SurahReading":
-                    ContentFrame.Navigate(typeof(SurahReadingPage));
+                    ContentFrame.Navigate(typeof(SurahPage));
                     break;
                 case "JuzReading":
-                    ContentFrame.Navigate(typeof(JuzReadingPage));
+                    ContentFrame.Navigate(typeof(JuzPage));
                     break;
                 case "Settings":
                     ContentFrame.Navigate(typeof(SettingsPage));
