@@ -10,39 +10,73 @@
     Title="Quran Kemenag for Windows">
 
     <Grid>
-        <!-- Custom title bar row -->
-        <Grid x:Name="AppTitleBar" Height="40" Background="LightBlue">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
-                <TextBlock Text="Quran Kemenag for Windows" FontWeight="SemiBold" FontFamily="LPMQ Isep Misbah" Foreground="Black" VerticalAlignment="Center"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Custom Title Bar / Top Bar ===== -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0" Spacing="12">
+
+                <Image Source="/Assets/Square44x44Logo.scale-200.png" Width="28" Height="28"/>
+
+                <Button x:Name="ToggleSidebarButton"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="8"
+                    Click="ToggleSidebarButton_Click">      
+                    <FontIcon Glyph="&#xE700;" FontSize="18"/>
+                </Button>
+
+                <TextBlock Text="Quran Kemenag Versi Dekstop"
+                   FontWeight="SemiBold"
+                   Foreground="Black"
+                   VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
 
-        <!-- Content below title bar -->
-        <Grid Margin="0,40,0,0">
-            <NavigationView x:Name="NavView" OpenPaneLength="225" PaneDisplayMode="Left" FlowDirection="RightToLeft"  IsSettingsVisible="True" Background="White" Foreground="Black" ItemInvoked="NavView_ItemInvoked">
-                <NavigationView.MenuItems>
-                    <NavigationViewItem Icon="Library" Content="Baca Qur'an" Tag="ReadPage" />
-                    <NavigationViewItem Icon="SolidStar" Content="Bookmark" Tag="BookmarkPage" />
-                </NavigationView.MenuItems>
+        <!-- ===== Sidebar + Konten ===== -->
+        
+        <NavigationView x:Name="NavView"
+                         Grid.Row="1"
+                         PaneDisplayMode="LeftCompact"
+                         OpenPaneLength="240"
+                         IsPaneToggleButtonVisible="False"
+                         IsSettingsVisible="False"
+                         IsBackButtonVisible="Collapsed"
+                         Background="White"
+                         Foreground="Black"
+                         ItemInvoked="NavView_ItemInvoked">
 
-                <ScrollViewer Padding="15" Background="White">
-                    <StackPanel Spacing="20">
-                        <TextBlock x:Name="SurahTitle" Text="Surah Al-Fatihah" Style="{StaticResource TitleTextBlockStyle}" Foreground="Black" />
-                        <TextBlock x:Name="JumlahAyat" Text="7" Foreground="Black" />
-                        <ListView x:Name="AyatListView" ItemsSource="{x:Bind ListAyat}" Background="White" Foreground="Black">
-                            <ListView.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Margin="0,10,0,10" Spacing="10" Background="White">
-                                        <TextBlock Text="{Binding Teks_NoAyat}" FontSize="32" FontFamily="LPMQ Isep Misbah" TextAlignment="Left" FlowDirection="RightToLeft" TextWrapping="Wrap" Foreground="Black"/>
-                                        <TextBlock Text="{Binding Terjemahan}" TextWrapping="Wrap" Foreground="Black" />
-                                        <MenuFlyoutSeparator />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
-                    </StackPanel>
-                </ScrollViewer>
-            </NavigationView>
-        </Grid>
+            <NavigationView.Resources>
+                <!-- Selected item colors (override theme resources) -->
+                <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#E5F7F1"/>
+                <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#E5F7F1"/>
+                <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#00755E"/>
+            </NavigationView.Resources>
+
+            <NavigationView.MenuItems>
+
+                <NavigationViewItem Icon="Home" Content="Dashboard" Tag="Dashboard"/>
+
+                <NavigationViewItemHeader Content="AL-QUR'AN"/>
+                <NavigationViewItem Icon="Library" Content="Per Surat" Tag="SurahReading"/>
+                <NavigationViewItem Icon="List" Content="Per Juz" Tag="JuzReading"/>
+
+                <NavigationViewItemHeader Content="PENGATURAN"/>
+                <NavigationViewItem Icon="Setting" Content="Pengaturan Tampilan" Tag="Settings"/>
+                <NavigationViewItem Icon="Help" Content="Tentang Aplikasi" Tag="About"/>
+
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame"/>
+
+        </NavigationView>
     </Grid>
 </Window>

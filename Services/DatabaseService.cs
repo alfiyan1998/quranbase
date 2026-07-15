@@ -1,4 +1,4 @@
-﻿using Quran_Kemenag_For_Windows;
+﻿using Quran_Kemenag_for_Windows;
 using System;
 using System.Collections.Generic;
 using System.Data;

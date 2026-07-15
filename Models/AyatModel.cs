@@ -1,4 +1,4 @@
-﻿namespace Quran_Kemenag_For_Windows
+﻿namespace Quran_Kemenag_for_Windows
 {
     public class AyatModel
     {
